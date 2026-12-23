@@ -21,6 +21,7 @@ const AnimatedExperiences = lazy(() =>
   })),
 );
 const Projects = lazy(() => import("./components/Projects"));
+const LenteraWorship = lazy(() => import("./components/LenteraWorship"));
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -94,6 +95,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/qa" element={<QAPage />} />
+          <Route path="/lentera-worship" element={<LenteraWorship />} />
         </Routes>
       </Suspense>
       <Footer />

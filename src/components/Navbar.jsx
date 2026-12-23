@@ -100,6 +100,7 @@ export default function Navbar() {
           <nav className="desktop-nav">
             <Link to="/#home">Home</Link>
             <Link to="/qa">QA Portfolio</Link>
+            <Link to="/lentera-worship">Lentera Worship</Link>
           </nav>
 
           <div className="logo">
@@ -135,6 +136,9 @@ export default function Navbar() {
               </Link>
               <Link to="/qa" onClick={closeMenu}>
                 QA Portfolio
+              </Link>
+              <Link to="/lentera-worship" onClick={closeMenu}>
+                Lentera Worship
               </Link>
             </motion.nav>
           </div>
