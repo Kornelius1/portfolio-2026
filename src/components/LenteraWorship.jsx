@@ -130,7 +130,7 @@ export default function LenteraWorship() {
         </div>
         <video
           className="lw-shot lw-video"
-          src="/public/videos/LenteraWorshipDemo.mp4"
+          src="/videos/LenteraWorshipDemo.mp4"
           controls
           playsInline
           preload="metadata"
