@@ -11,7 +11,16 @@ import { useState, useEffect } from "react";
 import "../css/Navbar.css";
 import { Link } from "react-router-dom";
 
-export default function Navbar() {
+const links = [
+  { label: "Home", to: "/#home" },
+  { label: "QA Portfolio", to: "/qa" },
+  { label: "Lentera Worship", to: "/lentera-worship" },
+];
+
+export default function Navbar({ lenteraOnly }) {
+  const visibleLinks = lenteraOnly
+    ? links.filter((link) => link.to === "/lentera-worship")
+    : links;
   const { scrollY } = useScroll();
 
   const [hidden, setHidden] = useState(false);
@@ -98,13 +107,15 @@ export default function Navbar() {
           </button>
 
           <nav className="desktop-nav">
-            <Link to="/#home">Home</Link>
-            <Link to="/qa">QA Portfolio</Link>
-            <Link to="/lentera-worship">Lentera Worship</Link>
+            {visibleLinks.map((link) => (
+              <Link key={link.to} to={link.to}>
+                {link.label}
+              </Link>
+            ))}
           </nav>
 
           <div className="logo">
-            <h2>PORTFOLIO</h2>
+            <h2>{lenteraOnly ? "LENTERA WORSHIP" : "PORTFOLIO"}</h2>
           </div>
         </div>
       </motion.header>
@@ -131,15 +142,11 @@ export default function Navbar() {
               }}
               exit={{ opacity: 0, transition: { duration: 0.12 } }}
             >
-              <Link to="/#home" onClick={closeMenu}>
-                Home
-              </Link>
-              <Link to="/qa" onClick={closeMenu}>
-                QA Portfolio
-              </Link>
-              <Link to="/lentera-worship" onClick={closeMenu}>
-                Lentera Worship
-              </Link>
+              {visibleLinks.map((link) => (
+                <Link key={link.to} to={link.to} onClick={closeMenu}>
+                  {link.label}
+                </Link>
+              ))}
             </motion.nav>
           </div>
         )}

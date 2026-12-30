@@ -80,7 +80,22 @@ function HomePage() {
   );
 }
 
+function useLenteraOnly() {
+  const { pathname } = useLocation();
+  const isLentera = pathname.startsWith("/lentera-worship");
+
+  useEffect(() => {
+    if (!isLentera) {
+      sessionStorage.setItem("visitedMain", "true");
+    }
+  }, [isLentera]);
+
+  return isLentera && !sessionStorage.getItem("visitedMain");
+}
+
 function App() {
+  const lenteraOnly = useLenteraOnly();
+
   return (
     <div
       style={{
@@ -89,7 +104,7 @@ function App() {
         color: "#2d3748",
       }}
     >
-      <Navbar />
+      <Navbar lenteraOnly={lenteraOnly} />
       <ScrollManager />
       <Suspense fallback={<SectionFallback />}>
         <Routes>
