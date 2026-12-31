@@ -81,7 +81,7 @@ export default function LenteraWorship() {
         Download for Windows
       </a>
       <p className="lw-meta">
-        Free for Windows 10 and 11
+        Free for noncommercial use on Windows 10 and 11
         {release.version && `, version ${release.version.slice(1)}`}
       </p>
     </>
@@ -96,8 +96,8 @@ export default function LenteraWorship() {
           <img className="lw-logo" src={`${IMG}/logo.png`} alt="" />
           <h1>Lyrics and verses, ready for Sunday</h1>
           <p className="lw-lead">
-            Lentera Worship is free, open source presentation software for your
-            church service.
+            Lentera Worship is presentation software for your church service,
+            free for noncommercial use.
           </p>
           {download}
           <img
